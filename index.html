@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worst.Game.Ever - IDE_Mode_v1.0.3</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+        
+        /* КЛАСС ДЛЯ ЦИФРОВОГО ШЛЕЙФА */
+        .trail-char {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            color: #4ec9b0;
+            font-size: 14px;
+            font-family: monospace;
+            font-weight: bold;
+            opacity: 1;
+            transition: transform 0.5s linear, opacity 0.5s linear;
+        }
+
+        /* ЛЕВАЯ ПАНЕЛЬ: СТРУКТУРА ПРОЕКТА */
+        .sidebar-left {
+            width: 220px;
+            background-color: #252526;
+            border-right: 1px solid #3f3f46;
+            padding: 15px;
+            font-size: 13px;
+            color: #858585;
+            user-select: none;
+        }
+        .sidebar-left h3 {
+            color: #bbbbbb;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+        .file-tree {
+            padding-left: 10px;
+        }
+        .file-item {
+            margin: 5px 0;
+            color: #cccccc;
+        }
+        .file-item.active {
+            color: #fc6a42;
+            font-weight: bold;
+        }
+
+        /* ЦЕНТРАЛЬНАЯ ЧАСТЬ: РЕДАКТОР КОДА */
+        .editor-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #1e1e1e;
+        }
+        
+        .code-area {
+            display: flex;
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        /* НОМЕРА СТРОК */
+        .line-numbers {
+            color: #2b91af;
+            text-align: right;
+            padding-right: 20px;
+            user-select: none;
+            border-right: 1px solid #3c3c3c;
+        }
+
+        /* САМ КОД */
+        .code-content {
+            padding-left: 20px;
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        /* НИЖНЯЯ ПАНЕЛЬ: ВЫВОД ОШИБОК */
+        .bottom-panel {
+            height: 150px;
+            background-color: #252526;
+            border-top: 1px solid #3f3f46;
+            padding: 15px;
+            font-size: 13px;
+        }
+        .bottom-panel-tabs {
+            border-bottom: 1px solid #3c3c3c;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            color: #858585;
+        }
+        .tab-active {
+            color: #fff;
+            border-bottom: 2px solid #007acc;
+            padding-bottom: 5px;
+            margin-right: 15px;
+        }
+
+        /* СИНТАКСИС */
+        .comment { color: #6a9955; font-style: italic; }
+        .keyword { color: #569cd6; }
+        .method { color: #dcdcaa; }
+        .string { color: #ce9178; }
+        .error-text { color: #f44747; }
+
+        /* КНОПКА СКАЧИВАНИЯ */
+        .download-btn {
+            display: inline-block;
+            background-color: #2d2d2d;
+            color: #4fc1ff;
+            border: 1px dashed #4fc1ff;
+            padding: 8px 15px;
+            font-family: 'Consolas', monospace;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+        }
+        .download-btn:hover {
+            background-color: #4fc1ff;
+            color: #1e1e1e;
+            box-shadow: 0 0 12px rgba(79, 193, 255, 0.4);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-left">
+        <h3>Solution Explorer</h3>
+        <div class="file-tree">
+            <div>📁 Assets</div>
+            <div style="padding-left: 15px;">📁 Prefabs</div>
+            <div style="padding-left: 15px;">📁 Scenes</div>
+            <div style="padding-left: 30px;">🎬 Level5_Meditation.unity</div>
+            <div style="padding-left: 15px;">📁 Scripts</div>
+            <div style="padding-left: 30px;" class="file-item">📄 ReactionTrigger.cs</div>
+            <div style="padding-left: 30px;" class="file-item active">📄 SiteManager.cs</div>
+            <div style="padding-left: 15px;">📁 Executive_Build</div>
+            <div style="padding-left: 30px; color: #4fc1ff;">📦 Setup.exe</div>
+        </div>
+    </div>
+
+    <div class="editor-container">
+        
+        <div class="code-area">
+            <div class="line-numbers">
+                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31
+            </div>
+
+            <div class="code-content">
+                <span class="comment">// TODO: Добавить сюда красивый дизайн сайта, спрайты...</span><br>
+                <span class="comment">// Блин, почему код вывелся прямо на страницу? Ладно, пофиг, релиз уже сейчас.</span><br><br>
+                
+                <span class="keyword">using</span> UnityEngine;<br>
+                <span class="keyword">using</span> System.Net;<br><br>
+
+                <span class="keyword">public class</span> <span class="method">WorstSiteEver</span> : MonoBehaviour<br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">void</span> <span class="method">Start</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="method">Debug</span>.<span class="method">Log</span>(<span class="string">"Сайт запущен. Ошибок: больше, чем строк кода."</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public void</span> <span class="method">OnDownloadButtonClick</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> (userIsReadyToSuffer == <span class="keyword">true</span>)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Настоящая кнопка выдачи установщика</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/Giovanni1488/Worst.Game.Ever/releases/download/v1.0.0/WorstGameSetup.exe" download="WorstGameEver_Setup.exe" class="download-btn">
+                    [Запустить скачивание Setup.exe]
+                </a><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="method">TriggerFailure</span>(); <span class="comment">// Главное не TriggerFail(), а то опять поймаем CS1061</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="bottom-panel-tabs">
+                <span class="tab-active">Error List (1)</span>
+                <span>Output</span>
+                <span>Console</span>
+            </div>
+            <div class="error-text" style="font-family: monospace;">
+                ❌ CS0103: The name 'userIsReadyToSuffer' does not exist in the current context. Но сетап всё равно скачается, если ты кликнешь.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let lastSpawn = 0;
+        const spawnInterval = 40; // Скорость появления символов (мс)
+
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSpawn < spawnInterval) return;
+            lastSpawn = now;
+
+            // Создаем символ (0, 1 или случайный глитч-знак)
+            const chars = ['0', '1', ';', '}', '{', '!'];
+            const char = chars[Math.floor(Math.random() * chars.length)];
+            
+            const element = document.createElement('div');
+            element.className = 'trail-char';
+            element.innerText = char;
+            
+            // Позиция курсора
+            element.style.left = e.clientX + 'px';
+            element.style.top = e.clientY + 'px';
+            
+            document.body.appendChild(element);
+
+            // Анимация улетания вниз/вбок и растворения
+            setTimeout(() => {
+                const randomX = (Math.random() - 0.5) * 40;
+                const randomY = Math.random() * 50 + 20;
+                element.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.5)`;
+                element.style.opacity = '0';
+            }, 10);
+
+            // Удаляем элемент после завершения анимации
+            setTimeout(() => {
+                element.remove();
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
